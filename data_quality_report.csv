@@ -1,0 +1,10 @@
+﻿Metric Dimension,Data Quality Metric,Before Cleaning (Raw),After Cleaning (Clean),Status / Action Taken
+1. Completeness,Missing Customer Emails,50,0,Imputed with traceable unknown email
+2. Completeness,Missing Provinces,12,0,"Imputed with ""Unknown"""
+3. Uniqueness,Exact Duplicate Rows,18,0,Removed duplicates using drop_duplicates()
+4. Consistency,Invalid / Fallback Order Dates,281,7,Standardized to YYYY-MM-DD / Imputed with Load_Timestamp
+5. Validity,Invalid Quantities (Out of 1-20),3,3,Flagged with Quantity_Was_Invalid
+6. Accuracy,Mismatched Transaction Amounts,51,50,Flagged with Accuracy_Flag (Kept Promo Values)
+7. Validity,Invalid Order Statuses,16,16,Standardized & mapped to valid statuses
+8. Timeliness,Late Data Loads (> 24 Hours),N/A,38,Flagged with Is_Late_Load
+9. Accuracy (Outliers),Non-Promotion Capped Outliers,N/A,19,Capped with IQR bounds (Clipping)
